@@ -74,6 +74,7 @@ README.md
 ## Acknowledgments
 
 Built with the assistance of Claude, an AI assistant from Anthropic.
+Built with the assistance of ChatGPT.
 
 ## License
 
