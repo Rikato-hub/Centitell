@@ -4,7 +4,7 @@ Centitell is a single-file personal budgeting app. Choose a month to see what ca
 
 ## Quick start
 
-Download the HTML file and open it in your browser. The app runs directly from the file and has no build step. [Centitell.html](./Centitell.html)
+This is the live demo link to the Centitell web app: https://rikato-hub.github.io/Centitell/
 
 - **Try the sample.** Select **Explore a sample**, then **+ Add expense**. Enter `25`, choose **Food**, keep the displayed date, and select **Add transaction**. Return to **Overview** to see **Spent** rise by $25 and **Left this month** fall by $25. Sample edits last for the session.
 - **Start your own budget.** Choose **Open my budget** on the welcome screen or in the sample’s **Settings**. Select **+ New profile**, enter a name and a PIN of 4 to 8 digits, then select **Create profile**.
@@ -39,4 +39,6 @@ For local development with Python 3, run this command from the folder containing
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open [Centitell on the local server](http://127.0.0.1:8000/Centitell.html).
+Built with ChatGPT and Claude code.
+
+Lisence used is an MIT Lisence
