@@ -1,81 +1,42 @@
 # Centitell
 
-**Planning the start to a better future.**
+Centitell is a single-file personal budgeting app. Choose a month to see what came in, where it went, and how much is left. A six-month chart shows how that month compares with the five before it.
 
-Centitell is a personal budgeting web app that runs entirely in your browser. Track income and expenses month by month, set savings goals, automate recurring bills, and see where your money goes, with no account, server, or sign-up.
+## Quick start
 
-**Live demo:** https://rikato-hub.github.io/Centitell/ 
+Download the HTML file and open it in your browser. The app runs directly from the file and has no build step. [Centitell.html](./Centitell.html)
 
-<img width="1917" height="862" alt="Screenshot 2026-11-08 122024" src="https://github.com/user-attachments/assets/df4fb20f-0724-4079-9e0f-351e5661f7fa" />
-Screenshot of Trend Chart Without sample data:
-<img width="1917" height="862" alt="Screenshot 2026-11-08 122620" src="https://github.com/user-attachments/assets/d6ac764d-261c-4104-91b0-ae9f7180e0a8" />
-Screenshot of Trend Chart With sample data:
-<img width="1917" height="863" alt="Screenshot 2026-11-08 122905" src="https://github.com/user-attachments/assets/a948093c-487f-435c-8215-b12c29735a8f" />
+- **Try the sample.** Select **Explore a sample**, then **+ Add expense**. Enter `25`, choose **Food**, keep the displayed date, and select **Add transaction**. Return to **Overview** to see **Spent** rise by $25 and **Left this month** fall by $25. Sample edits last for the session.
+- **Start your own budget.** Choose **Open my budget** on the welcome screen or in the sample’s **Settings**. Select **+ New profile**, enter a name and a PIN of 4 to 8 digits, then select **Create profile**.
 
+## What you can do
 
-## Features
+| Area | Features |
+| --- | --- |
+| Overview | Browse months, see spending by category, and compare income, expenses, and average spending on the trend chart. |
+| Transactions | Record dated income and expenses with an optional note. Under **Show recurring transactions**, set up paychecks or bills, then choose **Post all** for the selected month. Centitell skips items already posted for that month. |
+| Goals | Set a savings target, add contributions, and see the amount saved and percentage complete. Contributions update the goal independently of the monthly balance. |
+| Settings | Switch profiles, choose a theme and typeface, invert colors, or select one of 12 display currencies. Changing the currency preserves the numeric amounts entered. |
 
-- **Monthly budgeting:** step through months with the ‹ › arrows. Each month shows income, spending, and what's left.
-- **Income and expense tracking:** add, review, and delete transactions with categories, dates, and notes.
-- **Spending reports:** a category breakdown for the month and a six-month trend chart. The chart has a labeled time axis and money axis, value labels, tooltips, and an average-spending line.
-- **Savings goals:** set a target, add contributions, and watch the progress bar fill.
-- **Recurring transactions:** save paychecks, rent, subscriptions, and other repeating items, then post them to any month in one click. Items already posted are never duplicated.
-- **Local profiles:** several people can share one device. Each profile has its own name, PIN, and separate data. New profiles can start empty or as a copy of an existing one. Profiles can be renamed or deleted by retyping the PIN.
-- **Backup and restore:** export a profile as JSON (full backup) or CSV (transactions), and import a JSON backup.
-- **Sample data:** one button fills a profile with six months of realistic example data, so you can explore the app immediately.
-- **Personalization:** four color themes, an invert-colors option, a choice of fonts, and currency selection.
-- **Responsive design:** works on phone and desktop, with smooth transitions and support for reduced-motion preferences.
+## Responsive layout
 
-## Getting started
+Income and Spent sit side by side on one continuous background. On a laptop, transaction and goal forms share the width of the tab with their respective lists. On a phone, the forms stack above the lists and the chart resizes to fit. The interface respects the device’s reduced-motion setting.
 
-### Use it online
-Open the live demo link above. Choose **Start**, create a profile, and begin adding transactions. To explore with example data, open the **Backup** page (top right) and choose **Load sample data**.
+## Storage and backups
 
-### Run it locally
-No build step or dependencies are needed.
+Each profile saves its budget in the current browser’s `localStorage`. The PIN controls access through the interface. Budget records and exported files are readable as plain text.
 
-1. Download or clone this repository.
-2. Open `index.html` in any modern browser.
+- **To move or restore a budget**, choose **Backup → Export JSON (full backup)**. Open the destination profile, select **Backup → Import JSON**, and confirm. Importing replaces that profile’s transactions, recurring items, goals, and settings.
+- **To use a spreadsheet**, choose **Backup → Export CSV (transactions)**. The CSV includes the date, type, category, amount, and note for transactions across all months.
 
-### Host it yourself (GitHub Pages)
-1. Push `index.html` to a repository.
-2. Go to **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-3. Your site will be available at `https://YOUR-USERNAME.github.io/REPO-NAME/`.
+## Development
 
-## Your data and privacy
+The HTML, CSS, and vanilla JavaScript are in `Centitell.html`. CSS Grid and Flexbox handle the layout. A `ResizeObserver` redraws the SVG trend chart when its available width changes.
 
-- All data is stored in your browser's local storage, on your device only. Nothing is sent to a server.
-- Data is tied to the browser and web address you use. Clearing browser data or switching devices means starting fresh, so **export a JSON backup regularly**.
-- To move data to another device or address, export a JSON backup and import it there.
-- **Profile PINs are a convenience lock, not strong security.** Profile data is stored unencrypted in the browser, so someone with technical skill and access to your device could read it. If you forget a PIN, that profile cannot be opened, so keep a backup.
+For local development with Python 3, run this command from the folder containing `Centitell.html`.
 
-## Tech
-
-- HTML, CSS, and vanilla JavaScript in a single file, with no frameworks and no build tooling
-- Charts drawn with inline SVG, with no charting libraries
-- Browser `localStorage` for persistence
-- Web Crypto (SHA-256, salted) for hashing profile PINs
-- Google Fonts, with system fonts as fallbacks
-
-## Project structure
-
-```
-index.html   # the entire app: markup, styles, and logic
-README.md 
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Limitations and ideas for the future
-
-- No bank connection. Importing transactions from a bank's CSV export is a planned improvement.
-- Cloud sync and real user accounts would need a backend.
-- Per-category budget limits with warnings, editable transactions, and custom categories.
-- Installable app support (web manifest and offline caching).
-
-## Acknowledgments
-
-Built with the assistance of Claude, an AI assistant from Anthropic.
-Built with the assistance of ChatGPT.
-
-## License
-
-License used is a MIT License 
+Then open [Centitell on the local server](http://127.0.0.1:8000/Centitell.html).
